@@ -1,6 +1,6 @@
 # vector-hub-144 — Ryan Vo
 
-Current version: `1.7.0`.
+Current version: `1.8.0`.
 
 AI Engineering documentation platform with lesson corrections from upstream issue #585.
 
@@ -36,6 +36,7 @@ npm run dev
 - `GET /api/phases` — List all 20 phases with lesson counts
 - `GET /api/phases/{num}` — Get phase with lessons
 - `GET /api/lessons/{id}` — Get lesson with corrections
+- `GET /api/search?q=` — Search lessons across all phases by title and ID
 
 ## Features Implemented
 
@@ -44,6 +45,7 @@ npm run dev
 - Corrections panel showing field-level diffs with explanatory notes
 - Phase sidebar navigation with lesson lists
 - Lesson search/filter in phase lesson list (filters by title and ID, real-time, no-results message, active highlight)
+- Global lesson search across all phases with navigation to results
 ## Data Source
 
 Lesson corrections based on [rohitg00/ai-engineering-from-scratch#585](https://github.com/rohitg00/ai-engineering-from-scratch/issues/585) — factual/self-contradiction errors in English docs across phases 00–19.

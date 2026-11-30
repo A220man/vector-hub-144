@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-lesson-search-filter
+global-lesson-search
 
 ## Roadmap
 
@@ -25,8 +25,25 @@ Tests: `Manual verification: filter works, build passes, lint passes`
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+Tests: `Verified: filter logic correct, lint passes, backend API serves data with corrections`
+
+### global-lesson-search — Global lesson search across all phases
+
+Status: done
+
+Acceptance:
+- GET /api/search?q= returns matching lessons across all phases by title and ID
+- Empty query returns zero results
+- Frontend global search box queries the endpoint and lists matches
+- Selecting a global result navigates to its phase and lesson
+- Frontend lint and build pass
+
+Implementation: `backend/main.py`, `frontend/src/App.jsx`, `frontend/src/App.css`
+
+Tests: `Smoke: TestClient /api/search?q=llava returns 2; empty q returns 0; frontend lint+build pass`
 

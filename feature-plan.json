@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "lesson-search-filter",
+  "current_feature": "global-lesson-search",
   "features": [
     {
       "id": "lesson-search-filter",
@@ -24,12 +24,34 @@
     {
       "id": "continue-implementation",
       "title": "Continue implementation and resolve known failures",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Run checks, fix failures, and implement the next planned feature"
       ],
       "implementation": [],
-      "tests": []
+      "tests": [
+        "Verified: filter logic correct, lint passes, backend API serves data with corrections"
+      ]
+    },
+    {
+      "id": "global-lesson-search",
+      "title": "Global lesson search across all phases",
+      "status": "done",
+      "acceptance": [
+        "GET /api/search?q= returns matching lessons across all phases by title and ID",
+        "Empty query returns zero results",
+        "Frontend global search box queries the endpoint and lists matches",
+        "Selecting a global result navigates to its phase and lesson",
+        "Frontend lint and build pass"
+      ],
+      "implementation": [
+        "backend/main.py",
+        "frontend/src/App.jsx",
+        "frontend/src/App.css"
+      ],
+      "tests": [
+        "Smoke: TestClient /api/search?q=llava returns 2; empty q returns 0; frontend lint+build pass"
+      ]
     }
   ]
 }

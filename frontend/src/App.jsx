@@ -3,6 +3,53 @@ import './App.css'
 
 const API = 'http://localhost:8000/api'
 
+function GlobalSearch({ onSelectLesson }) {
+  const [query, setQuery] = useState('')
+  const [results, setResults] = useState(null)
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if (!query.trim()) { setResults(null); return }
+    setLoading(true)
+    fetch(`${API}/search?q=${encodeURIComponent(query.trim())}`)
+      .then(r => r.json())
+      .then(data => { setResults(data); setLoading(false) })
+  }, [query])
+
+  return (
+    <div className="global-search">
+      <input
+        type="text"
+        placeholder="Search all lessons..."
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+        className="global-search-input"
+      />
+      {loading && <div className="global-search-status">Searching...</div>}
+      {results && !loading && (
+        <div className="global-search-status">
+          {results.count} result{results.count === 1 ? '' : 's'}
+        </div>
+      )}
+      {results && results.results.length > 0 && (
+        <ul className="global-search-results">
+          {results.results.map(r => (
+            <li key={r.id}>
+              <button onClick={() => onSelectLesson(r.id, r.phase)}>
+                <span className="lesson-id">{r.id}</span>
+                <span className="lesson-title">{r.title}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {results && results.results.length === 0 && query.trim() && (
+        <div className="global-search-status">No lessons match "{query}"</div>
+      )}
+    </div>
+  )
+}
+
 function PhaseList({ phases, selectedPhase, onSelectPhase }) {
   return (
     <aside className="sidebar">
@@ -169,10 +216,18 @@ function App() {
     setLoading(false)
   }
 
+  const handleGlobalSelect = async (id, phaseNum) => {
+    setSelectedPhase(phaseNum)
+    const res = await fetch(`${API}/phases/${phaseNum}`)
+    setPhaseData(await res.json())
+    await handleSelectLesson(id)
+  }
+
   return (
     <div className="app">
       <PhaseList phases={phases} selectedPhase={selectedPhase} onSelectPhase={handleSelectPhase} />
       <div className="content">
+        <GlobalSearch onSelectLesson={handleGlobalSelect} />
         <main>
           {selectedPhase !== null && phaseData && (
             <LessonList phase={phaseData} onSelectLesson={handleSelectLesson} selectedLesson={selectedLesson} />
