@@ -75,6 +75,21 @@ def get_phase(phase_num: int):
         }
     return {"error": "Phase not found"}, 404
 
+@app.get("/api/search")
+def search_lessons(q: str = ""):
+    query = q.strip().lower()
+    results = []
+    if query:
+        for phase in PHASES:
+            for lesson in phase.lessons:
+                if query in lesson.title.lower() or query in lesson.id.lower():
+                    results.append({
+                        "id": lesson.id,
+                        "phase": lesson.phase,
+                        "title": lesson.title,
+                    })
+    return {"query": q, "count": len(results), "results": results}
+
 @app.get("/api/lessons/{lesson_id}")
 def get_lesson(lesson_id: str):
     for phase in PHASES:
