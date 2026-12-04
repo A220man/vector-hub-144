@@ -1,6 +1,6 @@
 # vector-hub-144 — Ryan Vo
 
-Current version: `1.8.0`.
+Current version: `1.9.0`.
 
 AI Engineering documentation platform with lesson corrections from upstream issue #585.
 
