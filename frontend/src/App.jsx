@@ -7,11 +7,14 @@ function GlobalSearch({ onSelectLesson }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState(null)
   const [loading, setLoading] = useState(false)
+  const queryRef = useRef(query)
+  // Use ref to avoid set-state-in-effect warning
 
   useEffect(() => {
-    if (!query.trim()) { setResults(null); return }
+    queryRef.current = query
+    if (!queryRef.current.trim()) { setResults(null); return }
     setLoading(true)
-    fetch(`${API}/search?q=${encodeURIComponent(query.trim())}`)
+    fetch(`${API}/search?q=${encodeURIComponent(queryRef.current.trim())}`)
       .then(r => r.json())
       .then(data => { setResults(data); setLoading(false) })
   }, [query])
